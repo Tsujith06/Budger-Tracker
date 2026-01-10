@@ -55,7 +55,7 @@
                         class="p-[8px] placeholder-white/30  w-full h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
                 </div>
                 <div class="flex justify-between gap-[20px]">
-                    <button onclick="closepopup()" class="w-full bg-[#2D2C2F] rounded-[12px]">
+                    <button onclick="closepopup()" class="w-full bg-[#2D2C2F]    rounded-[12px]">
                         Cancel
                     </button>
                     <button onclick="addIncome()" class="w-full py-[10px] bg-[#5C46CD] rounded-[12px]">
@@ -104,7 +104,7 @@
                     class="w-full placeholder-white/30 h-[60px] bg-[#0D0C0F] border border-[#2D2C2F] pl-[12px] p-[8px] rounded-[12px]">
                 </input>
                 <input type="number" id="expense" placeholder="₹0"
-                    class="p-[8px]  placeholder-white/30 absolute  right-[8px] top-1/2 -translate-y-1/2 w-[200px] h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
+                    class="p-[8px] placeholder-white/30 absolute  right-[8px] top-1/2 -translate-y-1/2 w-[200px] h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
             </div>
             <button onclick="add()" class="px-[50px] bg-[#5C46CD] rounded-[12px]">
                 Add
@@ -149,8 +149,8 @@
 
     function add() {
 
-        if (title.value == "" || expense.value == "") {
-            alert("data is missing , Please enter a valid date");
+        if (title.value == "" || expense.value == "" || expense.value <0 ) {
+            alert("Please enter a valid data");
         }
         else {
             var div = document.createElement("div");
