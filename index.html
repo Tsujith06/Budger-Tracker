@@ -44,23 +44,57 @@
 </style>
 
 <body class="bg-[#0D0C0F] w-screen h-screen flex justify-center items-center font-poppins text-white">
+
     <div class="w-[60%] h-[90%] flex flex-col gap-[20px]">
-        <h1 class="text-white text-[32px] ">Welcome to Budget Tracker!😊</h1>
+        <div id="popup" class="fixed inset-0 bg-black/30 flex items-center justify-center hidden z-50">
+
+            <div class="bg-black p-[12px] rounded-[12px] gap-[24px] w-[400px] flex flex-col border border-[#2D2C2F]">
+                <div class="flex flex-col gap-[16px] ">
+                    <p class="text-[18px]">Add Income</p>
+                    <input id="income" placeholder="₹0"
+                        class="p-[8px] placeholder-white/30  w-full h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
+                </div>
+                <div class="flex justify-between gap-[20px]">
+                    <button onclick="closepopup()" class="w-full bg-[#2D2C2F] rounded-[12px]">
+                        Cancel
+                    </button>
+                    <button onclick="addIncome()" class="w-full py-[10px] bg-[#5C46CD] rounded-[12px]">
+                        Add 
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="flex justify-between">
+            <h1 class="text-white text-[32px] ">Welcome to Budget Tracker!😊</h1>
+            <button onclick="openpopup()" class="px-[50px] bg-[#5C46CD] rounded-[12px]">
+                Add Income
+            </button>
+        </div>
+
         <div class="w-full flex gap-[20px]">
             <div class="w-full rounded-[16px] bg-[#181A1C] p-[12px] border border-[#2D2C2F]">
-                <p class="text-[#39A349]">Income</p>
+                <p class="text-[#39A349]">Income</p>                
                 <div class="flex gap-[1px] items-center">
                     <p class="text-[24px]">₹</p>
-                    <p class="text-[24px]" id="totincome">50000</p>
+                    <p class="text-[24px]" id="totincome">0</p>
                 </div>
             </div>
             <div class="w-full rounded-[16px] bg-[#181A1C] p-[12px]  border border-[#2D2C2F]">
                 <p class="text-[#C34549]">Expenses</p>
-                <p class="text-[24px]" id="totexpenses">0</p>
+                <div class="flex gap-[1px]">
+                    <p class="text-[24px]">₹</p>
+                    <p class="text-[24px]" id="totexpenses">0</p>
+                </div>
             </div>
             <div class="w-full rounded-[16px] bg-[#181A1C] p-[12px]  border border-[#2D2C2F]">
-                <p class="text-[#5C46CD]">Savings</p>
-                <p class="text-[24px]" id="totsavings">0</p>
+                <p class="text-[#5C46CD]">Balance</p>
+                <div class="flex gap-[1px]">
+                    <p class="text-[24px]">₹</p>
+                    <p class="text-[24px]" id="totsavings">0</p>
+                </div>
             </div>
         </div>
 
@@ -69,11 +103,11 @@
                 <input id="title" placeholder="What's happened today?"
                     class="w-full placeholder-white/30 h-[60px] bg-[#0D0C0F] border border-[#2D2C2F] pl-[12px] p-[8px] rounded-[12px]">
                 </input>
-                <input id="expense" placeholder="₹0"
-                    class="p-[8px] placeholder-white/30 absolute  right-[8px] top-1/2 -translate-y-1/2 w-[200px] h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
+                <input type="number" id="expense" placeholder="₹0"
+                    class="p-[8px]  placeholder-white/30 absolute  right-[8px] top-1/2 -translate-y-1/2 w-[200px] h-[44px] bg-[#181A1C] rounded-[12px] border border-[#2D2C2F]">
             </div>
-            <button onclick="add()" class="w-[100px] bg-[#5C46CD] rounded-[12px]">
-                add
+            <button onclick="add()" class="px-[50px] bg-[#5C46CD] rounded-[12px]">
+                Add
             </button>
         </div>
         <div class="w-full flex justify-between pr-[16px]">
@@ -97,8 +131,24 @@
     var totexpense = document.getElementById("totexpenses")
     var historydiv = document.getElementById("history")
     var total = document.getElementById("total")
+    var income = document.getElementById("income")
+
+    function addIncome(){
+        totincome.textContent=Number(totincome.textContent)+Number(income.value)
+        totsavings.textContent=Number(totsavings.textContent)+Number(income.value)
+        document.getElementById("popup").classList.add("hidden")
+    }
+
+    function openpopup() {
+        document.getElementById("popup").classList.remove("hidden")
+    }
+
+    function closepopup(){
+         document.getElementById("popup").classList.add("hidden")
+    }
 
     function add() {
+
         if (title.value == "" || expense.value == "") {
             alert("data is missing , Please enter a valid date");
         }
@@ -117,9 +167,9 @@
             console.log(total.textContent);
 
             total.textContent = totalamt
-            totexpense.textContent = "₹" + totalamt.toLocaleString("en-IN")
-            totsavingsval = Number(totincome.textContent) - totalamt;
-            totsavings.textContent = "₹" + totsavingsval.toLocaleString("en-IN")
+            totexpense.textContent =totalamt
+            var totsavingsval = Number(totincome.textContent) - totalamt;
+            totsavings.textContent =totsavingsval
             div.append(titletxt)
             div.append(expenseval)
 
